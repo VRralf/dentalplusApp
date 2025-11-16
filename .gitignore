@@ -29,6 +29,7 @@ yarn-error.*
 # macOS
 .DS_Store
 *.pem
+._*
 
 # local env files
 .env*.local
@@ -41,3 +42,11 @@ app-example
 # generated native folders
 /ios
 /android
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Thumbnails
+Thumbs.db

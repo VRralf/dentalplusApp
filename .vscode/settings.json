@@ -3,5 +3,16 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/._.DS_Store": true,
+    "**/._*": true,
+    "**/__*": true
+  },
+  "files.watcherExclude": {
+    "**/.DS_Store": true,
+    "**/._*": true,
+    "**/__*": true
   }
 }
