@@ -89,13 +89,23 @@ export default function PatientDetailScreen() {
       case 'history':
         return (
           <View>
-            <Pressable
-              style={[styles.addButton, { backgroundColor: colors.tint }]}
-              onPress={() => router.push(`/patients/${id}/new-treatment`)}
-            >
-              <Ionicons name="add" size={20} color="#fff" />
-              <Text style={styles.addButtonText}>Registrar Tratamiento</Text>
-            </Pressable>
+            <View style={styles.buttonRow}>
+              <Pressable
+                style={[styles.addButton, styles.halfButton, { backgroundColor: colors.tint }]}
+                onPress={() => router.push(`/patients/${id}/new-treatment`)}
+              >
+                <Ionicons name="add" size={20} color="#fff" />
+                <Text style={styles.addButtonText}>Registrar Tratamiento</Text>
+              </Pressable>
+
+              <Pressable
+                style={[styles.addButton, styles.halfButton, { backgroundColor: colors.tint }]}
+                onPress={() => router.push(`/patients/${id}/odontogram`)}
+              >
+                <Ionicons name="medkit" size={20} color="#fff" />
+                <Text style={styles.addButtonText}>Odontograma</Text>
+              </Pressable>
+            </View>
 
             {patientTreatments.length === 0 ? (
               <View style={styles.emptyState}>
@@ -183,6 +193,17 @@ export default function PatientDetailScreen() {
       case 'budgets':
         return (
           <View>
+            <Pressable
+              style={[styles.addButton, { backgroundColor: colors.tint }]}
+              onPress={() => router.push({
+                pathname: '/budgets/new',
+                params: { patientId: id }
+              })}
+            >
+              <Ionicons name="add" size={20} color="#fff" />
+              <Text style={styles.addButtonText}>Nuevo Presupuesto</Text>
+            </Pressable>
+
             {patientBudgets.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="document-text-outline" size={48} color={colors.textSecondary} />
@@ -192,7 +213,11 @@ export default function PatientDetailScreen() {
               </View>
             ) : (
               patientBudgets.map((budget) => (
-                <View key={budget.id} style={[styles.card, { backgroundColor: colors.card }]}>
+                <Pressable 
+                  key={budget.id} 
+                  style={[styles.card, { backgroundColor: colors.card }]}
+                  onPress={() => router.push(`/budgets/${budget.id}` as any)}
+                >
                   <View style={styles.cardHeader}>
                     <Text style={[styles.cardTitle, { color: colors.text }]}>
                       Presupuesto #{budget.id}
@@ -225,7 +250,7 @@ export default function PatientDetailScreen() {
                       {budget.notes}
                     </Text>
                   )}
-                </View>
+                </Pressable>
               ))
             )}
           </View>
@@ -247,6 +272,17 @@ export default function PatientDetailScreen() {
       case 'payments':
         return (
           <View>
+            <Pressable
+              style={[styles.addButton, { backgroundColor: colors.tint }]}
+              onPress={() => router.push({
+                pathname: '/payments/new',
+                params: { patientId: id }
+              })}
+            >
+              <Ionicons name="add" size={20} color="#fff" />
+              <Text style={styles.addButtonText}>Registrar Pago</Text>
+            </Pressable>
+
             {patientPayments.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="card-outline" size={48} color={colors.textSecondary} />
@@ -636,6 +672,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 12,
     marginBottom: 16,
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 16,
+  },
+  halfButton: {
+    flex: 1,
   },
   addButtonText: {
     color: '#FFF',
